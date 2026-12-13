@@ -206,7 +206,7 @@ export const siteConfig: SiteConfig = {
     'Veterans Care Charity is an IRS 501(c)(3) non-profit organization in Las Vegas, Nevada. Our community outreach programs and veterans initiatives are designed to help those in need.',
   shortDescription:
     'Veterans Care Charity, Las Vegas: community outreach programs and veterans initiatives designed to help those in need.',
-  url: 'https://freeforcharity.github.io',
+  url: 'https://veterans.onlineimpacts.org',
   twitterHandle: '',
   contactEmail: 'info@veteranscarecharity.org',
   keywords: ['Veterans Care Charity', 'veterans', 'Las Vegas', 'nonprofit', 'charity'],
