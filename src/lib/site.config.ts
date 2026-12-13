@@ -194,70 +194,48 @@ export type SiteConfig = {
 }
 
 export const siteConfig: SiteConfig = {
-  name: 'Free For Charity',
-  tagline: 'Reduce Costs, Increase Impact',
+  name: 'Veterans Care Charity',
+  tagline: 'Serving the veterans of Las Vegas in their time of need',
   mission:
-    'Free For Charity connects students, professionals, and businesses with nonprofits to reduce costs and increase revenues.',
-  // Empty = the footer's Donate / Volunteer links email contactEmail instead.
-  donationUrl: '',
+    'Our community outreach programs and veterans initiatives are designed to help those in need.',
+  // The charity's own PayPal donate button (the one on its home page).
+  donationUrl: 'https://www.paypal.com/donate/?hosted_button_id=628EVW69QP474',
+  // Empty = the footer's Volunteer link emails contactEmail instead.
   volunteerUrl: '',
   description:
-    'Free For Charity connects students, professionals, and businesses with nonprofits to reduce costs and increase revenues—putting more resources back into their missions.',
+    'Veterans Care Charity is an IRS 501(c)(3) non-profit organization in Las Vegas, Nevada. Our community outreach programs and veterans initiatives are designed to help those in need.',
   shortDescription:
-    'Connecting students, professionals, and businesses with nonprofits to reduce costs and increase revenues.',
-  url: 'https://ffcworkingsite1.org',
-  twitterHandle: '@freeforcharity',
-  contactEmail: 'clarkemoyer@freeforcharity.org',
-  keywords: [
-    'nonprofit',
-    'charity',
-    'volunteer',
-    'donate',
-    'free hosting',
-    'domains',
-    'Microsoft 365',
-  ],
+    'Veterans Care Charity, Las Vegas: community outreach programs and veterans initiatives designed to help those in need.',
+  url: 'https://freeforcharity.github.io',
+  twitterHandle: '',
+  contactEmail: 'info@veteranscarecharity.org',
+  keywords: ['Veterans Care Charity', 'veterans', 'Las Vegas', 'nonprofit', 'charity'],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
-  social: [
-    { label: 'Facebook', href: 'https://www.facebook.com/freeforcharity' },
-    { label: 'X (Twitter)', href: 'https://x.com/freeforcharity1' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/freeforcharity/' },
-    // Repo name uses underscores — the hyphenated variant 404s.
-    { label: 'GitHub', href: 'https://github.com/FreeForCharity/FFC-IN-Footer_Only_Template' },
-  ],
-  ein: '46-2471893',
-  phone: { display: '(520) 222-8104', tel: '5202228104' },
+  social: [{ label: 'Facebook', href: 'https://www.facebook.com/VeteransCareCharity/' }],
+  // Not supplied yet; listed in `pending` below. Never invent one.
+  ein: '',
+  phone: { display: '(702) 347-7040', tel: '+17023477040' },
   addresses: [
     {
-      label: 'Main Address',
-      lines: ['4030 Wake Forrest Road', 'Suite 349 Raleigh North', 'Carolina 27609'],
+      label: 'Mailing Address',
+      lines: ['10120 W Flamingo Road #4-344', 'Las Vegas, NV 89147'],
       mapUrl:
-        'https://www.google.com/maps/search/?api=1&query=4030+Wake+Forrest+Road+Suite+349+Raleigh+NC+27609',
-    },
-    {
-      label: 'PA Office Address',
-      lines: ['301 Science Park Road Suite', '119 State College PA 16803'],
-      mapUrl:
-        'https://www.google.com/maps/place/Free+For+Charity/@40.7768455,-77.8963305,17z/data=!3m1!4b1!4m6!3m5!1s0x89cea944b44a2e01:0x6fc2d6bf09e00a0f!8m2!3d40.7768415!4d-77.8937556!16s%2Fg%2F11vzvbl2d7?entry=ttu&g_ep=EgoyMDI1MTEyMy4xIKXMDSoASAFQAw%3D%3D',
+        'https://www.google.com/maps/search/?api=1&query=10120+W+Flamingo+Road+Las+Vegas+NV+89147',
     },
   ],
+  // The charity describes itself as an IRS 501(c)(3); the IRS-verification
+  // link stays hidden until a real EIN is supplied.
   taxStatusLabel: 'a US 501c3 Non Profit',
-  guidestar: {
-    sealUrl: 'https://widgets.guidestar.org/prod/v1/pdp/transparency-seal/9326392/svg',
-    profileUrl:
-      'https://app.candid.org/profile/9326392/free-for-charity-46-2471893/?pkId=7232730a-03b5-467f-a82c-443dcd2122ed',
-    directProfileUrl:
-      'https://app.candid.org/profile/9326392/free-for-charity/?pkId=7232730a-03b5-467f-a82c-443dcd2122ed&isActive=true',
-  },
+  guidestar: { sealUrl: '', profileUrl: '', directProfileUrl: '' },
   supportedBy: {
     name: 'Free For Charity',
     url: 'https://freeforcharity.org',
     hubUrl: 'https://freeforcharity.org/hub/',
   },
-  // parentOrg is intentionally unset: this template is for standalone
-  // charities by default. Set it only for a genuine "a project of"
-  // fiscal-sponsorship relationship.
+  // parentOrg is intentionally unset: Veterans Care Charity is a standalone
+  // charity; the footer carries the standard "Supported by" clause.
+  pending: ['ein', 'guidestar', 'team'],
 }
 
 function configuredBasePath(): string {

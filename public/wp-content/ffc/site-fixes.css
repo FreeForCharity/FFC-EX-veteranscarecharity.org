@@ -1,0 +1,36 @@
+/* FFC static-copy fixes for veterans care charity. Loaded on every page after the theme CSS. */
+
+/*
+ * Cookie notice: render as a slim full-width bar pinned to the bottom edge
+ * instead of a floating 640px card. The card covered the lower part of the
+ * hero on every first visit (and showed mid-page in full-page screenshots).
+ * The inline styles come from the integrate step, hence !important.
+ * site-fixes.js also pads the page by the bar's height while it is shown, so
+ * the last content (FFC footer strip) is never hidden behind it.
+ */
+#ffc-cookie-notice:not([hidden]) {
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border-width: 1px 0 0 !important;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.15) !important;
+  padding: 10px 16px !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  font-size: 13px !important;
+}
+#ffc-cookie-notice p {
+  margin: 0 !important;
+  flex: 1 1 360px;
+  max-width: 760px;
+}
+#ffc-cookie-notice button {
+  margin: 0 !important;
+  flex: 0 0 auto;
+}
