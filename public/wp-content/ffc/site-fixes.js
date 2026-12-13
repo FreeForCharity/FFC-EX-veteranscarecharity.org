@@ -18,6 +18,22 @@
     window.addEventListener('resize', sync);
   }
 
+  // Policy pages are wrapped in a copy of the home page, so its menu still
+  // marks "Home" as the current page. Clear that on wrapped policy pages
+  // (runs before Divi clones the menu into the mobile menu).
+  function clearPolicyCurrentItem() {
+    if (!document.getElementById('ffc-policy-content')) return;
+    var items = document.querySelectorAll(
+      '.current-menu-item, .current_page_item, .current-menu-ancestor'
+    );
+    for (var i = 0; i < items.length; i++) {
+      items[i].classList.remove('current-menu-item', 'current_page_item', 'current-menu-ancestor');
+      var a = items[i].querySelector('a[aria-current]');
+      if (a) a.removeAttribute('aria-current');
+    }
+  }
+
+  clearPolicyCurrentItem();
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', watchCookieBar);
   } else {
