@@ -587,7 +587,7 @@ const setupListTable = function( listTable ) {
 				listTableForm.querySelector('input[name=pno]').val(pno);
 			} else {
 				// new way
-				let url = new URL(/el.href);
+				let url = new URL(el.href);
 				if ( url.searchParams.has('paged') ) {
 					listTableForm.querySelectorAll('input[name=pno], input[name=paged]').forEach( el => el.value = url.searchParams.get('paged') );
 				} else {
@@ -605,7 +605,7 @@ const setupListTable = function( listTable ) {
 			let last = listTableForm.querySelector('.tablenav-pages a.last-page');
 			if ( last ) {
 				// check val isn't more than last page
-				let url = new URL(/last.href);
+				let url = new URL(last.href);
 				if ( url.searchParams.has('paged') ) {
 					let lastPage = parseInt(url.searchParams.get('paged'));
 					if ( parseInt(input.value) > lastPage ) {
@@ -3289,7 +3289,7 @@ jQuery(document).ready( function($){
 			href += data;
 		}
 		// build querystring from url
-		let url_params = new URL(/href, window.location.origin).searchParams;
+		let url_params = new URL(href, window.location.origin).searchParams;
 		if( view.attr('data-view') ) {
 			url_params.set('view', view.attr('data-view'));
 		}
@@ -3443,7 +3443,7 @@ jQuery(document).ready( function($){
 			let form_data = new FormData();
 			if( custom_data.length > 0 ){
 				form_data = new FormData(custom_data[0]);
-				let $URL = new URL(/url, window.location.origin);
+				let $URL = new URL(url, window.location.origin);
 				let url_params = $URL.searchParams;
 				for (const [key, value] of url_params.entries()) {
 					if( key === 'mo' ) {
