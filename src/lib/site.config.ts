@@ -195,47 +195,47 @@ export type SiteConfig = {
 
 export const siteConfig: SiteConfig = {
   name: 'Veterans Care Charity',
-  tagline: 'Welcome to Veterans Care Charity an IRS 501(c)(3) non-profit organization',
+  tagline: 'Serving the veterans of Las Vegas in their time of need',
   mission:
-    'Welcome to Veterans Care Charity an IRS 501(c)(3) non-profit organization. Our community outreach programs and veterans initiatives are designed to help tho ...',
-  // Empty = the footer's Donate / Volunteer links email contactEmail instead.
-  donationUrl: '',
+    'Our community outreach programs and veterans initiatives are designed to help those in need.',
+  // The charity's own PayPal donate button (the one on its home page).
+  donationUrl: 'https://www.paypal.com/donate/?hosted_button_id=628EVW69QP474',
+  // Empty = the footer's Volunteer link emails contactEmail instead.
   volunteerUrl: '',
   description:
-    'Welcome to Veterans Care Charity an IRS 501(c)(3) non-profit organization. Our community outreach programs and veterans initiatives are designed to help tho ...',
+    'Veterans Care Charity is an IRS 501(c)(3) non-profit organization in Las Vegas, Nevada. Our community outreach programs and veterans initiatives are designed to help those in need.',
   shortDescription:
-    'Welcome to Veterans Care Charity an IRS 501(c)(3) non-profit organization. Our community outreach programs and veterans initiatives are designed to help tho ...',
+    'Veterans Care Charity, Las Vegas: community outreach programs and veterans initiatives designed to help those in need.',
   url: 'https://freeforcharity.github.io',
   twitterHandle: '',
-  contactEmail: '',
-  keywords: ['Veterans Care Charity'],
+  contactEmail: 'info@veteranscarecharity.org',
+  keywords: ['Veterans Care Charity', 'veterans', 'Las Vegas', 'nonprofit', 'charity'],
   themeColor: '#ffffff',
   vulnerabilityDisclosurePath: '/vulnerability-disclosure-policy',
-  social: [],
+  social: [{ label: 'Facebook', href: 'https://www.facebook.com/VeteransCareCharity/' }],
+  // Not supplied yet; listed in `pending` below. Never invent one.
   ein: '',
-  phone: { display: '', tel: '' },
-  addresses: [],
-  taxStatusLabel: '',
+  phone: { display: '(702) 347-7040', tel: '+17023477040' },
+  addresses: [
+    {
+      label: 'Mailing Address',
+      lines: ['10120 W Flamingo Road #4-344', 'Las Vegas, NV 89147'],
+      mapUrl:
+        'https://www.google.com/maps/search/?api=1&query=10120+W+Flamingo+Road+Las+Vegas+NV+89147',
+    },
+  ],
+  // The charity describes itself as an IRS 501(c)(3); the IRS-verification
+  // link stays hidden until a real EIN is supplied.
+  taxStatusLabel: 'a US 501c3 Non Profit',
   guidestar: { sealUrl: '', profileUrl: '', directProfileUrl: '' },
   supportedBy: {
     name: 'Free For Charity',
     url: 'https://freeforcharity.org',
     hubUrl: 'https://freeforcharity.org/hub/',
   },
-  // parentOrg is intentionally unset: this template is for standalone
-  // charities by default. Set it only for a genuine "a project of"
-  // fiscal-sponsorship relationship.
-  pending: [
-    'email',
-    'phone',
-    'address',
-    'ein',
-    'guidestar',
-    'social',
-    'team',
-    'donationUrl',
-    'volunteerUrl',
-  ],
+  // parentOrg is intentionally unset: Veterans Care Charity is a standalone
+  // charity; the footer carries the standard "Supported by" clause.
+  pending: ['ein', 'guidestar', 'team'],
 }
 
 function configuredBasePath(): string {
