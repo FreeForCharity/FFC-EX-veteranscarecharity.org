@@ -34,3 +34,92 @@
   margin: 0 !important;
   flex: 0 0 auto;
 }
+
+/*
+ * Forms (Forminator: home "Get In Touch" #287, volunteer #284).
+ * The copied theme left the home form transparent over the dark flag photo
+ * with dark-gray labels and text, so typed text could not be seen, and the
+ * volunteer form black-on-#666 (3.6:1). Render both as a light card with
+ * white fields and dark text so labels, entries and placeholders all pass
+ * WCAG AA on any background behind them.
+ */
+form.forminator-ui.forminator-custom-form {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  padding: 24px !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+  color: #1a1a1a !important;
+}
+form.forminator-ui.forminator-custom-form .forminator-label,
+form.forminator-ui.forminator-custom-form .forminator-checkbox-label,
+form.forminator-ui.forminator-custom-form .forminator-checkbox span,
+form.forminator-ui.forminator-custom-form legend {
+  color: #1a1a1a !important;
+}
+form.forminator-ui.forminator-custom-form .forminator-required {
+  color: #b00020 !important;
+}
+form.forminator-ui.forminator-custom-form .forminator-input,
+form.forminator-ui.forminator-custom-form .forminator-textarea {
+  background: #ffffff !important;
+  color: #1a1a1a !important;
+  -webkit-text-fill-color: #1a1a1a;
+  border: 1px solid #767676 !important;
+  border-radius: 4px !important;
+  padding: 10px 12px !important;
+}
+form.forminator-ui.forminator-custom-form .forminator-input:focus,
+form.forminator-ui.forminator-custom-form .forminator-textarea:focus {
+  border-color: #1f3fa6 !important;
+  outline: 2px solid #1f3fa6;
+  outline-offset: 1px;
+}
+form.forminator-ui.forminator-custom-form .forminator-input::placeholder,
+form.forminator-ui.forminator-custom-form .forminator-textarea::placeholder {
+  color: #6b6b6b !important;
+  -webkit-text-fill-color: #6b6b6b;
+  opacity: 1;
+}
+form.forminator-ui.forminator-custom-form .forminator-description,
+form.forminator-ui.forminator-custom-form .forminator-description span {
+  color: #555555 !important;
+}
+form.forminator-ui.forminator-custom-form .forminator-checkbox-box {
+  background: #ffffff !important;
+  border: 1px solid #767676 !important;
+}
+
+/*
+ * Body links: Divi's default #2ea3f2 is 2.7:1 on white. Darken links in
+ * light content areas and on the policy pages (AA needs 4.5:1).
+ */
+#main-content .et_pb_bg_layout_light .et_pb_text_inner a:not(.et_pb_button),
+#ffc-policy-content a {
+  color: #0f5ea8 !important;
+}
+
+/* Cookie notice Accept button: theme turned it #2ea3f2 (2.7:1 with white). */
+#ffc-cookie-notice button[data-ffc-consent="accept"] {
+  background: #1f3fa6 !important;
+  color: #ffffff !important;
+}
+
+/*
+ * Contact page: two "Get in Touch" header modules hold broken leftover
+ * builder text ("Your content goes here...", raw form labels) in white on
+ * light teal (2:1). The real contact details are higher on the page.
+ */
+.page-id-25 .et_pb_fullwidth_header_0,
+.page-id-25 .et_pb_fullwidth_header_1 {
+  display: none !important;
+}
+
+/* Home "Our Mission" heading sits in a 1/5 column; at 50px it broke as "Missio n". */
+@media (min-width: 981px) {
+  .page-id-8 .et_pb_row_8 .et_pb_column_1_5 h1 {
+    font-size: 32px !important;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}
