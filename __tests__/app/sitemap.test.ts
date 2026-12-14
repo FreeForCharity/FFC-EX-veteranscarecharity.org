@@ -14,12 +14,18 @@
 // covers rather more: every captured page, not eight template ones.
 import fs from 'fs'
 import path from 'path'
-import sitemap, { routes, discoverExportedPages, PUBLIC_DIR } from '../../src/app/sitemap'
+import sitemap, {
+  routes,
+  discoverExportedPages,
+  isIndexable,
+  POLICY_PATHS,
+  PUBLIC_DIR,
+} from '../../src/app/sitemap'
 import { siteConfig } from '../../src/lib/site.config'
 
 describe('sitemap.ts', () => {
   it('lists every exported page exactly once', () => {
-    const discovered = discoverExportedPages().sort()
+    const discovered = [...discoverExportedPages(), ...POLICY_PATHS].sort()
     const sitemapPaths = routes.map((r) => r.path).sort()
 
     expect(sitemapPaths).toEqual(discovered)
@@ -70,10 +76,22 @@ describe('sitemap.ts', () => {
     const onDisk = fs
       .readdirSync(PUBLIC_DIR, { withFileTypes: true })
       .filter((e) => e.isDirectory() && !/^[._]/.test(e.name))
-      .filter((e) => fs.existsSync(path.join(PUBLIC_DIR, e.name, 'index.html'))).length
+      .filter((e) => fs.existsSync(path.join(PUBLIC_DIR, e.name, 'index.html')))
+      .filter((e) => isIndexable(path.join(PUBLIC_DIR, e.name, 'index.html'))).length
 
     if (onDisk === 0) return // a repo with no capture yet has nothing to check
-    const topLevel = routes.filter((r) => r.path !== '/' && r.path.lastIndexOf('/') === 0).length
+    const policy = new Set<string>(POLICY_PATHS)
+    const topLevel = routes.filter(
+      (r) => r.path !== '/' && r.path.lastIndexOf('/') === 0 && !policy.has(r.path)
+    ).length
     expect(topLevel).toBe(onDisk)
+  })
+  it('lists the policy pages and skips noindex or redirect-only pages', () => {
+    const paths = routes.map((r) => r.path)
+    for (const p of POLICY_PATHS) expect(paths).toContain(p)
+    for (const r of discoverExportedPages()) {
+      const file = path.join(PUBLIC_DIR, r === '/' ? '' : r, 'index.html')
+      expect(isIndexable(file)).toBe(true)
+    }
   })
 })
