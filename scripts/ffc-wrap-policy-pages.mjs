@@ -207,6 +207,13 @@ export function wrapPolicyPage(shellHtml, policyHtml, route, depthOverride) {
     out,
     /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script\b[^>]*>/gi,
   );
+  // The shell is the home page, so its menu marks Home/About as current; a
+  // policy page is neither.
+  out = out.replace(/\s(?:current-menu-item|current_page_item|current-menu-ancestor|current-menu-parent|current_page_parent|current_page_ancestor)\b/g, '');
+  // Keep the policy page's own description (Next renders one per page), so the
+  // wrapped page is not left with none once the shell's is stripped above.
+  const desc = /<meta\b[^>]*name=["']description["'][^>]*>/i.exec(String(policyHtml));
+  if (desc) out = out.replace(/<\/title>/i, (t) => `${t}${desc[0]}`);
   if (route) {
     out = out.replace(
       /<\/title>/i,
