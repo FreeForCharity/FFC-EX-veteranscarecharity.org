@@ -12,7 +12,7 @@
 // version asserted in a unit test — the sitemap cannot silently fall behind
 // what is published — becomes structural here, because there is no second copy
 // of the truth to drift from.
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import type { Dirent } from 'node:fs'
 import { join } from 'node:path'
 import type { MetadataRoute } from 'next'
@@ -54,7 +54,7 @@ export function discoverExportedPages(dir: string = PUBLIC_DIR, prefix = ''): st
 
   const out: string[] = []
   for (const entry of entries) {
-    if (entry.isFile() && entry.name === 'index.html') {
+    if (entry.isFile() && entry.name === 'index.html' && isIndexable(join(dir, entry.name))) {
       out.push(prefix === '' ? '/' : prefix)
     }
     if (entry.isDirectory()) {
@@ -65,10 +65,37 @@ export function discoverExportedPages(dir: string = PUBLIC_DIR, prefix = ''): st
   return out
 }
 
+/**
+ * A page that tells search engines not to index it, or that only redirects
+ * elsewhere (meta refresh), does not belong in the sitemap.
+ */
+export function isIndexable(file: string): boolean {
+  let html = ''
+  try {
+    html = readFileSync(file, 'utf8')
+  } catch {
+    return false
+  }
+  if (/<meta\b[^>]*name=["']robots["'][^>]*noindex/i.test(html)) return false
+  if (/<meta\b[^>]*http-equiv=["']refresh["']/i.test(html)) return false
+  return true
+}
+
+// The policy pages are Next app routes (src/app/<route>/page.tsx), not files
+// in public/, so discovery above cannot see them.
+export const POLICY_PATHS = [
+  '/privacy-policy',
+  '/cookie-policy',
+  '/terms-of-service',
+  '/donation-policy',
+  '/vulnerability-disclosure-policy',
+  '/security-acknowledgements',
+] as const
+
 // Priority schema: 1.0 for the front page, 0.5 for everything else. The capture
 // carries no signal that would distinguish a section landing page from a post,
 // so inventing a finer gradient here would be decoration, not information.
-export const routes: readonly SitemapEntry[] = discoverExportedPages()
+export const routes: readonly SitemapEntry[] = [...discoverExportedPages(), ...POLICY_PATHS]
   .sort()
   .map((path) => ({
     path,
