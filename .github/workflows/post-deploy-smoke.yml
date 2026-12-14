@@ -620,13 +620,25 @@ jobs:
 
             // ----- Compliance probes (DOM inspection) -----
             // 1) Footer present: any <footer> or [role="contentinfo"] with non-trivial text.
+            //    Read EVERY footer, not only the first: faithful WordPress/Divi copies
+            //    carry the theme's own <footer> first and the FFC standard footer after
+            //    it. Each href is kept as written AND resolved to its path, so a
+            //    relative `privacy-policy/` matches the required `/privacy-policy`.
             const footer = await page.evaluate(() => {
-              const el = document.querySelector('footer, [role="contentinfo"]');
-              if (!el) return null;
+              const els = Array.from(document.querySelectorAll('footer, [role="contentinfo"]'));
+              if (els.length === 0) return null;
+              const hrefs = [];
+              for (const el of els) {
+                for (const a of el.querySelectorAll('a[href]')) {
+                  const raw = a.getAttribute('href') || '';
+                  hrefs.push(raw);
+                  try { const u = new URL(raw, location.href); if (u.origin === location.origin) hrefs.push(u.pathname); } catch (e) {}
+                }
+              }
               return {
-                tag: el.tagName.toLowerCase(),
-                text: (el.innerText || '').slice(0, 4000),
-                hrefs: Array.from(el.querySelectorAll('a[href]')).map(a => a.getAttribute('href') || ''),
+                tag: els.map(el => el.tagName.toLowerCase()).join(','),
+                text: els.map(el => el.innerText || '').join('\n').slice(0, 4000),
+                hrefs: Array.from(new Set(hrefs)),
               };
             }).catch(() => null);
 
@@ -781,8 +793,18 @@ jobs:
               if (s.kind === 'page') { donationChecks.push({ ...s, status: 200 }); continue; }
               try {
                 const r = await fetch(s.url.startsWith('http') ? s.url : 'https:' + s.url, { method: 'GET', redirect: 'follow' });
-                donationChecks.push({ ...s, status: r.status });
-                if (r.status >= 400) {
+                const { classifyDonationResponse } = require(process.env.GITHUB_WORKSPACE + '/scripts/classify-donation-response.cjs');
+                const providerBody = r.status === 403 ? await r.text() : '';
+                const verification = classifyDonationResponse({ provider: s.provider, status: r.status, server: r.headers.get('server') || '', body: providerBody, mitigated: r.headers.get('cf-mitigated') || '' });
+                if (verification === 'unreachable' && r.status === 403) {
+                  // Record the block's shape so an unrecognised bot wall can be told apart from a dead form.
+                  const title = (providerBody.match(/<title>([^<]{0,80})<\/title>/i) || [])[1] || '';
+                  console.log(`${s.provider} 403 shape: server="${r.headers.get('server') || ''}" cf-mitigated="${r.headers.get('cf-mitigated') || ''}" title="${title.trim()}"`);
+                }
+                donationChecks.push({ ...s, status: r.status, verification });
+                if (verification === 'automation-blocked') {
+                  console.warn(`::warning::${s.provider} blocked the automated donation probe with a bot challenge. Donation availability is UNVERIFIED by this run: ${s.url}`);
+                } else if (verification === 'unreachable') {
                   complianceFailures.push(`${s.provider} donation ${s.kind} unreachable (${r.status}): ${s.url}`);
                 }
               } catch (e) {
@@ -804,7 +826,7 @@ jobs:
               placeholder,
               footer: footer ? { tag: footer.tag, hrefCount: footer.hrefs.length, hrefs: footer.hrefs } : null,
               cookieConsent: cookieConsent ? { selector: cookieConsent.selector, textSnippet: cookieConsent.text } : null,
-              donations: { scope: donationScope || 'undeclared', surfaces: donationChecks },
+              donations: { scope: donationScope || 'undeclared', surfaces: donationChecks, verification: donationChecks.some(s => s.verification === 'automation-blocked') ? 'automation-blocked' : 'checked' },
               complianceFailures,
             };
             require('fs').writeFileSync(artifactsDir + '/visual-summary.json', JSON.stringify(summary, null, 2));
