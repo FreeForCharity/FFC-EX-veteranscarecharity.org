@@ -20,8 +20,16 @@ import { fileURLToPath } from 'node:url'
 import { WRAP_MARKER, isNextBuilt, wrapPolicyPage } from './ffc-wrap-policy-pages.mjs'
 
 export function wrap404(outDir, basePath = '') {
+  // Next also emits the same template page at /404/ and /_not-found/.
+  let any = false
+  for (const rel of ['404.html', join('404', 'index.html'), join('_not-found', 'index.html')]) {
+    if (wrapOne(outDir, join(outDir, rel), basePath)) any = true
+  }
+  return any
+}
+
+function wrapOne(outDir, pagePath, basePath) {
   const shellPath = join(outDir, 'index.html')
-  const pagePath = join(outDir, '404.html')
   if (!existsSync(shellPath) || !existsSync(pagePath)) return false
   const page = readFileSync(pagePath, 'utf8')
   if (page.includes(`id="${WRAP_MARKER}"`) || !isNextBuilt(page)) return false
