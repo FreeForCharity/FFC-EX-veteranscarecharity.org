@@ -40,3 +40,18 @@
     watchCookieBar();
   }
 })();
+
+// Slider arrows (added by Divi after load): give the icon-only Previous/Next
+// links an accessible name.
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    document.querySelectorAll('a.et-pb-arrow-prev, a.et-pb-arrow-next').forEach(function (a) {
+      if (!a.getAttribute('aria-label')) {
+        a.setAttribute(
+          'aria-label',
+          a.classList.contains('et-pb-arrow-prev') ? 'Previous slide' : 'Next slide'
+        );
+      }
+    });
+  }, 500);
+});
