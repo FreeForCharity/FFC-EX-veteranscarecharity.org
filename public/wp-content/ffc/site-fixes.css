@@ -34,3 +34,70 @@
   margin: 0 !important;
   flex: 0 0 auto;
 }
+
+/* Readable contact and volunteer forms: white fields, dark typed text,
+   white labels. The WordPress form styles left typed text dark-on-dark. */
+.forminator-ui .forminator-label,
+.forminator-ui .forminator-checkbox-label,
+.forminator-ui .forminator-description,
+.forminator-ui .forminator-description span {
+  color: #fff !important;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.forminator-ui .forminator-required {
+  color: #ff8a8a !important;
+}
+.forminator-ui input.forminator-input,
+.forminator-ui textarea.forminator-textarea,
+.forminator-ui.forminator-custom-form[data-design] input.forminator-input,
+.forminator-ui.forminator-custom-form[data-design] textarea.forminator-textarea {
+  background: #fff !important;
+  color: #1a1a1a !important;
+  border: 1px solid #9aa3b5 !important;
+  border-radius: 4px !important;
+  padding: 10px 12px !important;
+  -webkit-text-fill-color: #1a1a1a;
+}
+.forminator-ui input.forminator-input::placeholder,
+.forminator-ui textarea.forminator-textarea::placeholder {
+  color: #5f6673 !important;
+  -webkit-text-fill-color: #5f6673;
+  opacity: 1;
+}
+.forminator-ui input.forminator-input:focus,
+.forminator-ui textarea.forminator-textarea:focus {
+  outline: 3px solid #1938a3;
+  outline-offset: 1px;
+}
+
+/* Divi's default light-blue links (#2ea3f2) are hard to read on white:
+   use the site's own button blue. */
+#main-content .et_pb_text a,
+#main-content .et_pb_text a span,
+#ffc-policy-content a {
+  color: #1938a3 !important;
+}
+
+/* White text over photos: a dark shadow instead of Divi's light one. */
+.et_pb_slide_title,
+.et_pb_slide_title a,
+.et_pb_slide_content,
+.et_pb_slide_content *,
+.et_pb_fullwidth_header .header-content h1,
+.et_pb_fullwidth_header .et_pb_header_content_wrapper,
+.et_pb_fullwidth_header .et_pb_header_content_wrapper * {
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Volunteer form tick boxes: white boxes so they show on the grey panel. */
+.forminator-ui.forminator-custom-form[data-design] .forminator-checkbox .forminator-checkbox-box {
+  background-color: #fff !important;
+  border: 1px solid #9aa3b5 !important;
+}
+/* Contact page banner: the pale teal button and text were hard to read. */
+#main-content .et_pb_fullwidth_header .et_pb_button {
+  background-color: #1938a3 !important;
+  border-color: #1938a3 !important;
+  color: #fff !important;
+}
